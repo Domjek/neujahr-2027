@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#061412">
+  <title>Firmenname – Frohes neues Jahr 2027</title>
+  <meta name="description" content="Wir bringen auch 2027 Frische in Form – die interaktive Neujahrskarte von Gemüseverarbeitung Firmenname mit Herz-Feuerwerk, Live-Countdown und 3D-Effekt.">
+
+  <!-- OpenGraph & E-Mail-/Social-Vorschau (URLs nach GitHub-Pages-Erstellung ggf. anpassen) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Firmenname – Frohes neues Jahr 2027!">
+  <meta property="og:description" content="Wir bringen auch 2027 Frische in Form. Danke für ein starkes gemeinsames Jahr – auf ein gesundes, erfolgreiches und frisches 2027!">
+  <meta property="og:url" content="https://domjek.github.io/neujahr-2027-v2/">
+  <meta property="og:image" content="https://domjek.github.io/neujahr-2027-v2/assets/neujahrskarte.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Firmenname – Frohes neues Jahr 2027!">
+  <meta name="twitter:description" content="Wir bringen auch 2027 Frische in Form. Danke für ein starkes gemeinsames Jahr!">
+  <meta name="twitter:image" content="https://domjek.github.io/neujahr-2027-v2/assets/neujahrskarte.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071815'/%3E%3Cpath d='M32 50S13 38 13 24.5C13 18 18 13 24 13c3.5 0 6.5 1.8 8 4.4C33.5 14.8 36.5 13 40 13c6 0 11 5 11 11.5C51 38 32 50 32 50z' fill='%23c8282c'/%3E%3Cpath d='M32 21l2.2 6.8L41 30l-6.8 2.2L32 39l-2.2-6.8L23 30l6.8-2.2z' fill='%23fae7b0'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="sky-canvas" class="fx-canvas fx-canvas--sky" aria-hidden="true"></canvas>
+
+  <div class="hud-controls" aria-label="Effekt-Steuerung">
+    <button
+      type="button"
+      class="hud-btn"
+      id="firework-btn"
+      title="Herz-Feuerwerk zünden"
+      aria-label="Herz-Feuerwerk zünden"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 20.5S4.5 15.6 4.5 9.8C4.5 7 6.7 4.8 9.3 4.8c1.6 0 2.7.9 2.7 1.8 0-.9 1.1-1.8 2.7-1.8 2.6 0 4.8 2.2 4.8 5 0 5.8-7.5 10.7-7.5 10.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M12 8.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="hud-btn"
+      id="sound-btn"
+      aria-pressed="false"
+      title="Sound an/aus"
+      aria-label="Sound einschalten"
+    >
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M11 5L6.5 9H3.5v6h3L11 19V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M11 5L6.5 9H3.5v6h3L11 19V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7M18.6 5.8a9 9 0 0 1 0 12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <main class="stage" id="stage">
+    <div
+      class="card-scene"
+      id="card-scene"
+      role="button"
+      tabindex="0"
+      aria-pressed="false"
+      aria-label="Firmenname Neujahrskarte umdrehen"
+    >
+      <div class="card-tilt" id="card-tilt">
+        <div class="card-flipper" id="card-flipper">
+          <!-- Vorderseite -->
+          <section class="card-face card-front" aria-label="Vorderseite der Firmenname Neujahrskarte">
+            <div class="brand-stripe" aria-hidden="true"></div>
+            <div class="card-border" aria-hidden="true">
+              <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 28 28" fill="none">
+                <path d="M2 20V5a3 3 0 0 1 3-3h15M6.5 14V6.5H14M10 10L3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="11.5" cy="11.5" r="1.2" fill="currentColor"/>
+              </svg>
+              <svg class="corner-ornament corner-ornament--tr" viewBox="0 0 28 28" fill="none">
+                <path d="M2 20V5a3 3 0 0 1 3-3h15M6.5 14V6.5H14M10 10L3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="11.5" cy="11.5" r="1.2" fill="currentColor"/>
+              </svg>
+              <svg class="corner-ornament corner-ornament--bl" viewBox="0 0 28 28" fill="none">
+                <path d="M2 20V5a3 3 0 0 1 3-3h15M6.5 14V6.5H14M10 10L3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="11.5" cy="11.5" r="1.2" fill="currentColor"/>
+              </svg>
+              <svg class="corner-ornament corner-ornament--br" viewBox="0 0 28 28" fill="none">
+                <path d="M2 20V5a3 3 0 0 1 3-3h15M6.5 14V6.5H14M10 10L3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="11.5" cy="11.5" r="1.2" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <div class="card-face-content card-front-content">
+              <header class="front-header">
+                <p class="countdown-pill" id="countdown-pill" aria-live="off">
+                  <span class="countdown-dot" aria-hidden="true"></span>
+                  <span id="countdown-text">Silvester &amp; Neujahr 2027</span>
+                </p>
+                <h2 class="front-title" id="front-title">Frohes neues Jahr 2027</h2>
+              </header>
+
+              <div class="artwork-wrap">
+                <figure class="artwork-frame">
+                  <img
+                    src="assets/neujahrskarte.jpg"
+                    alt="Fröhliche Gemüse-Freunde feiern Silvester unter einem funkelnden Herz-Feuerwerk im Schnee"
+                    width="1024"
+                    height="1024"
+                    decoding="async"
+                    draggable="false"
+                  >
+                </figure>
+                <div class="quality-seal" aria-hidden="true">
+                  <span class="quality-seal-top">100 %</span>
+                  <span class="quality-seal-mid">FRISCHE</span>
+                  <span class="quality-seal-year">2027</span>
+                </div>
+              </div>
+
+              <div class="front-footer">
+                <div class="gold-divider" aria-hidden="true">
+                  <span class="gold-divider-line"></span>
+                  <svg class="gold-divider-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 20.5S4.5 15.8 4.5 10.1C4.5 7.2 6.7 5 9.4 5c1.5 0 2.6.8 2.6 1.8 0-1 1.1-1.8 2.6-1.8 2.7 0 4.9 2.2 4.9 5.1 0 5.7-7.5 10.4-7.5 10.4z"/>
+                  </svg>
+                  <span class="gold-divider-line"></span>
+                </div>
+                <p class="front-subtitle" id="front-subtitle">Wir bringen auch 2027 Frische in Form · Bitte anklicken</p>
+              </div>
+            </div>
+
+            <div class="card-holo" aria-hidden="true"></div>
+            <div class="card-glare" aria-hidden="true"></div>
+          </section>
+
+          <!-- Rückseite -->
+          <section class="card-face card-back" aria-label="Rückseite mit Firmenname Neujahrsgruß">
+            <div class="brand-stripe" aria-hidden="true"></div>
+            <div class="card-border" aria-hidden="true">
+              <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 28 28" fill="none">
+                <path d="M2 20V5a3 3 0 0 1 3-3h15M6.5 14V6.5H14M10 10L3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="11.5" cy="11.5" r="1.2" fill="currentColor"/>
+              </svg>
+              <svg class="corner-ornament corner-ornament--tr" viewBox="0 0 28 28" fill="none">
+                <path d="M2 20V5a3 3 0 0 1 3-3h15M6.5 14V6.5H14M10 10L3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="11.5" cy="11.5" r="1.2" fill="currentColor"/>
+              </svg>
+              <svg class="corner-ornament corner-ornament--bl" viewBox="0 0 28 28" fill="none">
+                <path d="M2 20V5a3 3 0 0 1 3-3h15M6.5 14V6.5H14M10 10L3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="11.5" cy="11.5" r="1.2" fill="currentColor"/>
+              </svg>
+              <svg class="corner-ornament corner-ornament--br" viewBox="0 0 28 28" fill="none">
+                <path d="M2 20V5a3 3 0 0 1 3-3h15M6.5 14V6.5H14M10 10L3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="11.5" cy="11.5" r="1.2" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <div class="card-face-content card-back-content">
+              <div class="back-top">
+                <p class="brand-kicker" id="brand-kicker">Firmenname · Qualität &amp; Frische</p>
+                <h1 class="greeting-headline" id="greeting-headline">Frohes neues Jahr 2027!</h1>
+
+                <div class="gold-divider" aria-hidden="true">
+                  <span class="gold-divider-line"></span>
+                  <svg class="gold-divider-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 20.5S4.5 15.8 4.5 10.1C4.5 7.2 6.7 5 9.4 5c1.5 0 2.6.8 2.6 1.8 0-1 1.1-1.8 2.6-1.8 2.7 0 4.9 2.2 4.9 5.1 0 5.7-7.5 10.4-7.5 10.4z"/>
+                  </svg>
+                  <span class="gold-divider-line"></span>
+                </div>
+              </div>
+
+              <div class="greeting-body">
+                <p class="greeting-salutation" id="greeting-salutation">Liebe Kolleginnen und Kollegen,</p>
+                <p class="greeting-paragraph" id="greeting-p1">ob fein gewürfelt, knackig in Scheiben oder perfekt gemischt – auch im vergangenen Jahr haben wir gemeinsam wieder echte Frische in Bestform gebracht!</p>
+                <p class="greeting-paragraph" id="greeting-p2">Danke für euren starken Einsatz und eure Leidenschaft für beste Qualität. Wir wünschen euch und euren Liebsten ein gesundes, rundum gelungenes und frisches Jahr 2027!</p>
+              </div>
+
+              <div class="toast-zone">
+                <p class="lucky-wish" id="lucky-wish" aria-live="polite"></p>
+                <button type="button" class="toast-btn" id="toast-btn">
+                  <span class="toast-btn-icon" aria-hidden="true">🥂</span>
+                  <span id="toast-btn-label">Auf ein frisches 2027 anstoßen</span>
+                </button>
+              </div>
+
+              <footer class="greeting-signature">
+                <div class="gold-divider gold-divider--fine" aria-hidden="true">
+                  <span class="gold-divider-line"></span>
+                </div>
+                <span class="signature-closing" id="sender-closing">Herzliche Grüße</span>
+                <span class="signature-name" id="sender-name">Euer Firmenname-Team</span>
+                <span class="signature-motto" id="sender-motto">Wir bringen Frische in Form</span>
+              </footer>
+            </div>
+
+            <div class="card-holo" aria-hidden="true"></div>
+            <div class="card-glare" aria-hidden="true"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <p class="flip-hint" id="flip-hint" aria-live="polite">
+      <svg class="flip-hint-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="flip-hint-text">Zum Umdrehen anklicken</span>
+    </p>
+  </main>
+
+  <canvas id="burst-canvas" class="fx-canvas fx-canvas--burst" aria-hidden="true"></canvas>
+</body>
+</html>
