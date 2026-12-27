@@ -442,7 +442,7 @@ body {
 /* Artwork + Geprägtes Qualitätssiegel */
 .artwork-wrap {
   position: relative;
-  width: 94%;
+  width: min(94%, 46dvh);
   display: flex;
   justify-content: center;
 }
@@ -565,10 +565,21 @@ body {
 
 /* ---- Rückseite ---- */
 .card-back-content {
+  position: absolute;
+  inset: 11px;
+  width: auto;
+  height: auto;
+  border-radius: calc(var(--card-radius) - 8px);
   text-align: center;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: clamp(16px, 4.8cqi, 26px) clamp(16px, 5.4cqi, 28px);
+  gap: clamp(6px, 1.8cqi, 12px);
+  padding: clamp(10px, 3.6cqi, 18px) clamp(12px, 4.2cqi, 22px);
+}
+
+.card-back-content > * {
+  flex-shrink: 0;
 }
 
 .card-back-content::-webkit-scrollbar {
@@ -783,6 +794,99 @@ body {
 @keyframes hintPulse {
   0%, 100% { opacity: 0.8; transform: translateY(0); }
   50% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* ==========================================================================
+   Mobile-Optimierung (Hochformat-Handys: mehr Höhe nutzen, alles im Rahmen)
+   ========================================================================== */
+@media (max-width: 560px) {
+  .hud-controls {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+
+  .hud-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .stage {
+    gap: 8px;
+    padding:
+      max(48px, calc(env(safe-area-inset-top) + 44px))
+      max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+  }
+
+  .card-scene {
+    width: min(94vw, 440px);
+    height: min(calc(100dvh - 96px), 660px);
+    max-height: calc(100dvh - 96px);
+    aspect-ratio: auto;
+  }
+
+  .card-back-content {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .back-top {
+    gap: 4px;
+  }
+
+  .brand-kicker {
+    font-size: clamp(0.58rem, 2.5cqi, 0.72rem);
+  }
+
+  .greeting-headline {
+    font-size: clamp(1.04rem, 5.2cqi, 1.38rem);
+    line-height: 1.14;
+  }
+
+  .greeting-body {
+    gap: 6px;
+  }
+
+  .greeting-salutation {
+    font-size: clamp(0.76rem, 3.4cqi, 0.92rem);
+    line-height: 1.32;
+  }
+
+  .greeting-paragraph {
+    font-size: clamp(0.72rem, 3.2cqi, 0.88rem);
+    line-height: 1.38;
+  }
+
+  .toast-zone {
+    gap: 5px;
+  }
+
+  .lucky-wish {
+    font-size: clamp(0.7rem, 3cqi, 0.84rem);
+  }
+
+  .toast-btn {
+    padding: 7px 14px;
+    font-size: clamp(0.72rem, 3.1cqi, 0.86rem);
+  }
+
+  .signature-closing {
+    font-size: clamp(0.68rem, 2.9cqi, 0.82rem);
+  }
+
+  .signature-name {
+    font-size: clamp(0.92rem, 4.2cqi, 1.14rem);
+  }
+
+  .signature-motto {
+    font-size: clamp(0.52rem, 2.2cqi, 0.64rem);
+  }
+
+  .flip-hint {
+    padding: 5px 12px;
+    font-size: 0.78rem;
+  }
 }
 
 /* ==========================================================================
