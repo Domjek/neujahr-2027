@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Design-Tokens: Firmenname Gala-Palette (Smaragd-Nacht, Karmesin & Gold)
+   Design-Tokens: Düpmann Gala-Palette (Smaragd-Nacht, Karmesin & Gold)
    ========================================================================== */
 :root {
   /* Hintergrund (Smaragd-Silvesterhimmel & subtile Marken-Glows) */
@@ -15,7 +15,7 @@
   --card-mid: #0d2224;
   --card-bottom: #14182a;
 
-  /* Firmenname Markenfarben & Champagner-Gold */
+  /* Düpmann Markenfarben & Champagner-Gold */
   --brand-red: #c8282c;
   --brand-red-soft: #e05054;
   --brand-green: #3d9a44;
@@ -37,7 +37,7 @@
 
   /* Kartenmaße & 3D-Flip-Animation */
   --card-radius: 22px;
-  --card-max-width: 440px;
+  --card-max-width: 540px;
   --flip-duration: 0.88s;
   --flip-easing: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -95,7 +95,7 @@ body {
 }
 
 /* ==========================================================================
-   HUD-Steuerung oben rechts (Herz-Feuerwerk & Sound)
+   HUD-Steuerung oben rechts (Herz-Feuerwerk)
    ========================================================================== */
 .hud-controls {
   position: fixed;
@@ -149,24 +149,6 @@ body {
   box-shadow: 0 0 0 3px var(--gold-light);
 }
 
-.hud-btn .icon-sound-on {
-  display: none;
-}
-
-.hud-btn.is-sound-on {
-  color: var(--gold-bright);
-  border-color: rgba(250, 231, 176, 0.68);
-  box-shadow: 0 0 14px rgba(226, 184, 87, 0.32);
-}
-
-.hud-btn.is-sound-on .icon-sound-off {
-  display: none;
-}
-
-.hud-btn.is-sound-on .icon-sound-on {
-  display: block;
-}
-
 /* ==========================================================================
    Bühne & Karten-Szene (5:7 Postkarten-Verhältnis)
    ========================================================================== */
@@ -190,9 +172,9 @@ body {
 
 .card-scene {
   perspective: 1400px;
-  width: min(90vw, var(--card-max-width), calc((100dvh - 108px) * 5 / 7));
+  width: min(92vw, var(--card-max-width), calc((100dvh - 94px) * 5 / 7));
   max-width: var(--card-max-width);
-  max-height: calc(100dvh - 108px);
+  max-height: calc(100dvh - 94px);
   aspect-ratio: 5 / 7;
   cursor: pointer;
   user-select: none;
@@ -267,7 +249,7 @@ body {
     linear-gradient(164deg, var(--card-top) 0%, #0d2324 54%, var(--card-bottom) 100%);
 }
 
-/* Feine Firmenname Marken-Linie (Rot → Gold → Grün) oben auf beiden Seiten */
+/* Feine Düpmann Marken-Linie (Rot → Gold → Grün) oben auf beiden Seiten */
 .brand-stripe {
   position: absolute;
   top: 0;
@@ -415,11 +397,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
   background: rgba(6, 20, 18, 0.78);
   border: 1px solid rgba(250, 231, 176, 0.34);
-  font-size: clamp(0.58rem, 2.55cqi, 0.74rem);
+  font-size: clamp(0.68rem, 2.75cqi, 0.86rem);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -447,7 +429,7 @@ body {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(1.25rem, 6.8cqi, 1.96rem);
+  font-size: clamp(1.38rem, 7.1cqi, 2.3rem);
   line-height: 1.15;
   letter-spacing: 0.01em;
   color: var(--front-title-color);
@@ -489,8 +471,8 @@ body {
   position: absolute;
   top: -11px;
   right: -9px;
-  width: clamp(46px, 13.5cqi, 58px);
-  height: clamp(46px, 13.5cqi, 58px);
+  width: clamp(50px, 14cqi, 68px);
+  height: clamp(50px, 14cqi, 68px);
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -512,20 +494,20 @@ body {
 }
 
 .quality-seal-top {
-  font-size: clamp(0.54rem, 2.35cqi, 0.68rem);
+  font-size: clamp(0.58rem, 2.45cqi, 0.78rem);
   font-weight: 700;
   color: var(--gold-light);
 }
 
 .quality-seal-mid {
-  font-size: clamp(0.42rem, 1.85cqi, 0.54rem);
+  font-size: clamp(0.46rem, 1.95cqi, 0.62rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #ffffff;
 }
 
 .quality-seal-year {
-  font-size: clamp(0.48rem, 2.1cqi, 0.6rem);
+  font-size: clamp(0.52rem, 2.2cqi, 0.68rem);
   font-weight: 600;
   color: #f6c9a9;
 }
@@ -540,7 +522,7 @@ body {
 
 .front-subtitle {
   margin: 0;
-  font-size: clamp(0.65rem, 2.85cqi, 0.82rem);
+  font-size: clamp(0.76rem, 3.1cqi, 0.96rem);
   line-height: 1.38;
   color: #f4ead2;
   text-align: center;
@@ -586,7 +568,7 @@ body {
   text-align: center;
   overflow-y: auto;
   scrollbar-width: none;
-  padding: clamp(16px, 5.6cqi, 26px) clamp(17px, 6.2cqi, 28px);
+  padding: clamp(16px, 4.8cqi, 26px) clamp(16px, 5.4cqi, 28px);
 }
 
 .card-back-content::-webkit-scrollbar {
@@ -598,12 +580,12 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(4px, 1.4cqi, 8px);
+  gap: clamp(4px, 1.3cqi, 8px);
 }
 
 .brand-kicker {
   margin: 0;
-  font-size: clamp(0.56rem, 2.35cqi, 0.72rem);
+  font-size: clamp(0.66rem, 2.55cqi, 0.82rem);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -614,8 +596,8 @@ body {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(1.06rem, 5.5cqi, 1.58rem);
-  line-height: 1.16;
+  font-size: clamp(1.18rem, 5.6cqi, 1.85rem);
+  line-height: 1.15;
   color: var(--gold-bright);
   text-shadow: 0 2px 14px rgba(250, 231, 176, 0.34);
   overflow-wrap: anywhere;
@@ -626,21 +608,21 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: clamp(6px, 1.9cqi, 10px);
+  gap: clamp(6px, 1.7cqi, 11px);
 }
 
 .greeting-salutation {
   margin: 0;
-  font-size: clamp(0.71rem, 3.05cqi, 0.88rem);
-  font-weight: 500;
-  line-height: 1.38;
+  font-size: clamp(0.84rem, 3.35cqi, 1.06rem);
+  font-weight: 600;
+  line-height: 1.36;
   color: #fae8b8;
 }
 
 .greeting-paragraph {
   margin: 0;
-  font-size: clamp(0.65rem, 2.8cqi, 0.83rem);
-  line-height: 1.45;
+  font-size: clamp(0.78rem, 3.2cqi, 1.0rem);
+  line-height: 1.44;
   color: var(--text-secondary);
   text-wrap: pretty;
 }
@@ -651,13 +633,13 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(5px, 1.6cqi, 9px);
+  gap: clamp(5px, 1.5cqi, 9px);
 }
 
 .lucky-wish {
   margin: 0;
   min-height: 1.4em;
-  font-size: clamp(0.63rem, 2.65cqi, 0.78rem);
+  font-size: clamp(0.74rem, 2.95cqi, 0.92rem);
   font-weight: 500;
   line-height: 1.32;
   color: #ffdfc2;
@@ -677,13 +659,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: clamp(7px, 2cqi, 10px) clamp(14px, 4.2cqi, 20px);
+  padding: clamp(7px, 2cqi, 11px) clamp(15px, 4.4cqi, 22px);
   border-radius: 999px;
   border: 1px solid rgba(255, 240, 196, 0.68);
   background: linear-gradient(135deg, #f3d27a 0%, #d49f3a 55%, #e88e88 100%);
   color: #131b17;
   font-family: var(--font-sans);
-  font-size: clamp(0.66rem, 2.75cqi, 0.82rem);
+  font-size: clamp(0.76rem, 3cqi, 0.94rem);
   font-weight: 600;
   letter-spacing: 0.015em;
   cursor: pointer;
@@ -742,20 +724,20 @@ body {
 }
 
 .signature-closing {
-  font-size: clamp(0.64rem, 2.65cqi, 0.78rem);
+  font-size: clamp(0.74rem, 2.9cqi, 0.9rem);
   color: var(--text-muted);
 }
 
 .signature-name {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(0.88rem, 4cqi, 1.15rem);
+  font-size: clamp(1.0rem, 4.3cqi, 1.32rem);
   color: var(--gold-light);
 }
 
 .signature-motto {
   margin-top: 2px;
-  font-size: clamp(0.5rem, 2.05cqi, 0.62rem);
+  font-size: clamp(0.58rem, 2.25cqi, 0.72rem);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -777,7 +759,7 @@ body {
   border: 1px solid rgba(250, 231, 176, 0.28);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  font-size: clamp(0.76rem, 2vw, 0.88rem);
+  font-size: clamp(0.84rem, 2.2vw, 0.96rem);
   letter-spacing: 0.03em;
   color: rgba(250, 231, 176, 0.92);
   animation: hintPulse 2.8s ease-in-out infinite;

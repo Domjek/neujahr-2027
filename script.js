@@ -2,38 +2,34 @@
   'use strict';
 
   /**
-   * Zentrale Konfiguration: Alle Firmenname-Texte, Glückswünsche und Effekte an einer Stelle.
+   * Zentrale Konfiguration: Alle Düpmann-Texte, Glückswünsche und Effekte an einer Stelle.
    */
   const CARD_CONFIG = {
     targetDateISO: '2027-01-01T00:00:00',
     celebrationBadge: '★ Willkommen 2027 ★',
 
-    frontTitle: 'Frohes neues Jahr 2027',
+    frontTitle: 'Frohes neues Jahr 2027!',
     frontSubtitle: 'Wir bringen auch 2027 Frische in Form · Bitte anklicken',
 
-    brandKicker: 'Firmenname · Qualität & Frische',
-    headlineDefault: 'Frohes neues Jahr 2027!',
+    brandKicker: 'Düpmann · Qualität & Frische',
+    headlineDefault: 'Auf ein frisches und erfolgreiches Jahr 2027!',
     headlinePersonalizedPrefix: 'Frohes neues Jahr, ',
     headlinePersonalizedSuffix: '!',
 
-    salutation: 'Liebe Kolleginnen und Kollegen,',
+    salutation: 'Herzliche Neujahrsgrüße an Sie und Ihr gesamtes Team!',
     paragraphs: [
-      'ob fein gewürfelt, knackig in Scheiben oder perfekt gemischt – auch im vergangenen Jahr haben wir gemeinsam wieder echte Frische in Bestform gebracht!',
-      'Danke für euren starken Einsatz und eure Leidenschaft für beste Qualität. Wir wünschen euch und euren Liebsten ein gesundes, rundum gelungenes und frisches Jahr 2027!'
+      'Ein ereignisreiches Jahr neigt sich dem Ende zu. Wir möchten diesen Moment nutzen, um uns herzlich für die vertrauensvolle und erfolgreiche Zusammenarbeit zu bedanken.',
+      'Was wir gemeinsam tun, begleitet Menschen jeden Tag – frische, hochwertige Lebensmittel sind ein unverzichtbarer Teil des alltäglichen Lebens. Gerade weil sich Anforderungen und Märkte stetig wandeln, bleibt unsere Arbeit spannend. Wir freuen uns darauf, auch 2027 gemeinsam jede Herausforderung anzunehmen und mit frischen Ideen sowie bester Qualität zu meistern.',
+      'Wir wünschen Ihnen allen einen guten Start, Gesundheit und viel Erfolg im neuen Jahr!'
     ],
 
     toastButtonLabel: 'Auf ein frisches 2027 anstoßen',
     luckyWishes: [
-      '🌶️ 2027: Scharf auf Erfolg & randvoll mit Frische!',
-      '🧅 Keine Tränen beim Zwiebelschneiden – nur Freudentränen!',
-      '🥦 Bleibt knackig, gesund & voller frischer Ideen!',
-      '✨ Ein perfekter Mix aus Qualität, Teamgeist & Glück!',
-      '🥂 100 % Frische, 0 % Stillstand – auf unser 2027!',
-      '❤️ Mit Leidenschaft für beste Qualität ins neue Jahr!'
+      '🥦 Bleibt knackig, gesund & voller frischer Ideen!'
     ],
 
     senderClosing: 'Herzliche Grüße',
-    senderName: 'Euer Firmenname-Team',
+    senderName: 'Euer Düpmann-Team',
     senderMotto: 'Wir bringen Frische in Form',
     flipHintText: 'Zum Umdrehen anklicken',
 
@@ -78,7 +74,6 @@
   const toastBtn = document.getElementById('toast-btn');
   const luckyWishEl = document.getElementById('lucky-wish');
   const fireworkBtn = document.getElementById('firework-btn');
-  const soundBtn = document.getElementById('sound-btn');
 
   const skyCanvas = document.getElementById('sky-canvas');
   const burstCanvas = document.getElementById('burst-canvas');
@@ -98,109 +93,6 @@
   let viewportWidth = window.innerWidth;
   let viewportHeight = window.innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  /* ========================================================================
-     Zero-Dependency Web Audio Synthesizer (standardmäßig stumm)
-     ======================================================================== */
-  const SoundFX = (() => {
-    let ctx = null;
-    let enabled = false;
-
-    function ensureContext() {
-      if (!ctx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          ctx = new AudioCtx();
-        }
-      }
-      if (ctx && ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
-      }
-      return ctx;
-    }
-
-    function playTone(freq, startOffset, duration, gainPeak, type = 'sine') {
-      const audio = ensureContext();
-      if (!audio || !enabled) {
-        return;
-      }
-      const now = audio.currentTime + startOffset;
-      const osc = audio.createOscillator();
-      const gain = audio.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      osc.connect(gain);
-      gain.connect(audio.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.02);
-    }
-
-    function playNoiseBurst(duration, gainPeak, cutoffHz) {
-      const audio = ensureContext();
-      if (!audio || !enabled) {
-        return;
-      }
-      const sampleCount = Math.max(1, Math.floor(audio.sampleRate * duration));
-      const buffer = audio.createBuffer(1, sampleCount, audio.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < sampleCount; i += 1) {
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / sampleCount, 2.2);
-      }
-
-      const source = audio.createBufferSource();
-      source.buffer = buffer;
-
-      const filter = audio.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(cutoffHz, audio.currentTime);
-
-      const gain = audio.createGain();
-      gain.gain.setValueAtTime(gainPeak, audio.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + duration);
-
-      source.connect(filter);
-      filter.connect(gain);
-      gain.connect(audio.destination);
-      source.start();
-    }
-
-    return {
-      toggle() {
-        enabled = !enabled;
-        if (enabled) {
-          ensureContext();
-          playTone(784, 0, 0.22, 0.045, 'triangle');
-          playTone(1174.66, 0.07, 0.3, 0.035, 'sine');
-        }
-        return enabled;
-      },
-      playFlip() {
-        playTone(659.25, 0, 0.24, 0.03, 'triangle');
-        playTone(987.77, 0.06, 0.28, 0.025, 'sine');
-      },
-      playFirework() {
-        if (!enabled) {
-          return;
-        }
-        playNoiseBurst(0.28, 0.055, 540);
-      },
-      playClink() {
-        if (!enabled) {
-          return;
-        }
-        playTone(2180, 0, 0.42, 0.045, 'sine');
-        playTone(3270, 0.01, 0.34, 0.024, 'sine');
-        playTone(587.33, 0.08, 0.26, 0.03, 'triangle');
-        playTone(783.99, 0.15, 0.28, 0.03, 'triangle');
-        playTone(1046.5, 0.22, 0.38, 0.034, 'sine');
-      }
-    };
-  })();
 
   /* ========================================================================
      Texte & XSS-sichere Personalisierung via ?name=
@@ -228,6 +120,7 @@
     setElementText('greeting-salutation', CARD_CONFIG.salutation);
     setElementText('greeting-p1', CARD_CONFIG.paragraphs[0] || '');
     setElementText('greeting-p2', CARD_CONFIG.paragraphs[1] || '');
+    setElementText('greeting-p3', CARD_CONFIG.paragraphs[2] || '');
     setElementText('toast-btn-label', CARD_CONFIG.toastButtonLabel);
     setElementText('sender-closing', CARD_CONFIG.senderClosing);
     setElementText('sender-name', CARD_CONFIG.senderName);
@@ -241,7 +134,7 @@
 
     setElementText('greeting-headline', headline);
     if (name) {
-      document.title = `Firmenname – ${headline}`;
+      document.title = `Düpmann – ${headline}`;
     }
   }
 
@@ -330,7 +223,6 @@
       flipHint.classList.add('is-hidden');
     }
 
-    SoundFX.playFlip();
     spawnCardBurst();
     if (!reducedMotionQuery.matches) {
       launchHeartSalvo();
@@ -361,7 +253,6 @@
       spawnChampagneFountain(toastBtn.getBoundingClientRect());
     }
 
-    SoundFX.playClink();
     if (!reducedMotionQuery.matches) {
       launchHeartRocket(pickSideX(), randomBetween(viewportHeight * 0.14, viewportHeight * 0.34));
       launchSalvo(3);
@@ -437,17 +328,7 @@
       });
     }
 
-    if (soundBtn) {
-      soundBtn.addEventListener('click', (event) => {
-        event.stopPropagation();
-        const isOn = SoundFX.toggle();
-        soundBtn.classList.toggle('is-sound-on', isOn);
-        soundBtn.setAttribute('aria-pressed', String(isOn));
-        soundBtn.setAttribute('aria-label', isOn ? 'Sound ausschalten' : 'Sound einschalten');
-      });
-    }
-
-    // Klick in den Himmel: jede 3. Rakete ist ein Firmenname-Herz-Feuerwerk
+    // Klick in den Himmel: jede 3. Rakete ist ein Düpmann-Herz-Feuerwerk
     if (stage) {
       stage.addEventListener('click', (event) => {
         if (event.target.closest('#card-scene, .hud-controls, #flip-hint')) {
@@ -639,8 +520,6 @@
     const styles = ['heart', 'chrysanthemum', 'willow', 'ring', 'starburst'];
     const style = forcedStyle || styles[styleCounter % styles.length];
     styleCounter += 1;
-
-    SoundFX.playFirework();
 
     const baseCount = reducedMotionQuery.matches
       ? 24
@@ -1119,7 +998,7 @@
     startCountdown();
     startAnimationLoop();
 
-    // Kleines Firmenname-Herz-Begrüßungsfeuerwerk kurz nach dem Öffnen
+    // Kleines Düpmann-Herz-Begrüßungsfeuerwerk kurz nach dem Öffnen
     if (!reducedMotionQuery.matches) {
       nextAutoRocketAt = performance.now() + 2500;
       salvoTimers.push(window.setTimeout(launchHeartSalvo, 420));

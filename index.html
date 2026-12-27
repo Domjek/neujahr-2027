@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#061412">
-  <title>Firmenname – Frohes neues Jahr 2027</title>
-  <meta name="description" content="Wir bringen auch 2027 Frische in Form – die interaktive Neujahrskarte von Gemüseverarbeitung Firmenname mit Herz-Feuerwerk, Live-Countdown und 3D-Effekt.">
+  <title>Düpmann – Frohes neues Jahr 2027!</title>
+  <meta name="description" content="Wir bringen auch 2027 Frische in Form – die interaktive Neujahrskarte von Gemüseverarbeitung Düpmann mit Herz-Feuerwerk, Live-Countdown und 3D-Effekt.">
 
   <!-- OpenGraph & E-Mail-/Social-Vorschau (URLs nach GitHub-Pages-Erstellung ggf. anpassen) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:title" content="Firmenname – Frohes neues Jahr 2027!">
+  <meta property="og:title" content="Düpmann – Frohes neues Jahr 2027!">
   <meta property="og:description" content="Wir bringen auch 2027 Frische in Form. Danke für ein starkes gemeinsames Jahr – auf ein gesundes, erfolgreiches und frisches 2027!">
   <meta property="og:url" content="https://domjek.github.io/neujahr-2027-v2/">
   <meta property="og:image" content="https://domjek.github.io/neujahr-2027-v2/assets/neujahrskarte.jpg">
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="1024">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Firmenname – Frohes neues Jahr 2027!">
+  <meta name="twitter:title" content="Düpmann – Frohes neues Jahr 2027!">
   <meta name="twitter:description" content="Wir bringen auch 2027 Frische in Form. Danke für ein starkes gemeinsames Jahr!">
   <meta name="twitter:image" content="https://domjek.github.io/neujahr-2027-v2/assets/neujahrskarte.jpg">
 
@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <canvas id="sky-canvas" class="fx-canvas fx-canvas--sky" aria-hidden="true"></canvas>
@@ -46,24 +46,6 @@
         <path d="M12 8.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/>
       </svg>
     </button>
-
-    <button
-      type="button"
-      class="hud-btn"
-      id="sound-btn"
-      aria-pressed="false"
-      title="Sound an/aus"
-      aria-label="Sound einschalten"
-    >
-      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M11 5L6.5 9H3.5v6h3L11 19V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M11 5L6.5 9H3.5v6h3L11 19V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M15.5 8.5a5 5 0 0 1 0 7M18.6 5.8a9 9 0 0 1 0 12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-    </button>
   </div>
 
   <main class="stage" id="stage">
@@ -73,12 +55,12 @@
       role="button"
       tabindex="0"
       aria-pressed="false"
-      aria-label="Firmenname Neujahrskarte umdrehen"
+      aria-label="Düpmann Neujahrskarte umdrehen"
     >
       <div class="card-tilt" id="card-tilt">
         <div class="card-flipper" id="card-flipper">
           <!-- Vorderseite -->
-          <section class="card-face card-front" aria-label="Vorderseite der Firmenname Neujahrskarte">
+          <section class="card-face card-front" aria-label="Vorderseite der Düpmann Neujahrskarte">
             <div class="brand-stripe" aria-hidden="true"></div>
             <div class="card-border" aria-hidden="true">
               <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 28 28" fill="none">
@@ -105,7 +87,7 @@
                   <span class="countdown-dot" aria-hidden="true"></span>
                   <span id="countdown-text">Silvester &amp; Neujahr 2027</span>
                 </p>
-                <h2 class="front-title" id="front-title">Frohes neues Jahr 2027</h2>
+                <h2 class="front-title" id="front-title">Frohes neues Jahr 2027!</h2>
               </header>
 
               <div class="artwork-wrap">
@@ -143,7 +125,7 @@
           </section>
 
           <!-- Rückseite -->
-          <section class="card-face card-back" aria-label="Rückseite mit Firmenname Neujahrsgruß">
+          <section class="card-face card-back" aria-label="Rückseite mit Düpmann Neujahrsgruß">
             <div class="brand-stripe" aria-hidden="true"></div>
             <div class="card-border" aria-hidden="true">
               <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 28 28" fill="none">
@@ -166,8 +148,8 @@
 
             <div class="card-face-content card-back-content">
               <div class="back-top">
-                <p class="brand-kicker" id="brand-kicker">Firmenname · Qualität &amp; Frische</p>
-                <h1 class="greeting-headline" id="greeting-headline">Frohes neues Jahr 2027!</h1>
+                <p class="brand-kicker" id="brand-kicker">Düpmann · Qualität &amp; Frische</p>
+                <h1 class="greeting-headline" id="greeting-headline">Auf ein frisches und erfolgreiches Jahr 2027!</h1>
 
                 <div class="gold-divider" aria-hidden="true">
                   <span class="gold-divider-line"></span>
@@ -179,9 +161,10 @@
               </div>
 
               <div class="greeting-body">
-                <p class="greeting-salutation" id="greeting-salutation">Liebe Kolleginnen und Kollegen,</p>
-                <p class="greeting-paragraph" id="greeting-p1">ob fein gewürfelt, knackig in Scheiben oder perfekt gemischt – auch im vergangenen Jahr haben wir gemeinsam wieder echte Frische in Bestform gebracht!</p>
-                <p class="greeting-paragraph" id="greeting-p2">Danke für euren starken Einsatz und eure Leidenschaft für beste Qualität. Wir wünschen euch und euren Liebsten ein gesundes, rundum gelungenes und frisches Jahr 2027!</p>
+                <p class="greeting-salutation" id="greeting-salutation">Herzliche Neujahrsgrüße an Sie und Ihr gesamtes Team!</p>
+                <p class="greeting-paragraph" id="greeting-p1">Ein ereignisreiches Jahr neigt sich dem Ende zu. Wir möchten diesen Moment nutzen, um uns herzlich für die vertrauensvolle und erfolgreiche Zusammenarbeit zu bedanken.</p>
+                <p class="greeting-paragraph" id="greeting-p2">Was wir gemeinsam tun, begleitet Menschen jeden Tag – frische, hochwertige Lebensmittel sind ein unverzichtbarer Teil des alltäglichen Lebens. Gerade weil sich Anforderungen und Märkte stetig wandeln, bleibt unsere Arbeit spannend. Wir freuen uns darauf, auch 2027 gemeinsam jede Herausforderung anzunehmen und mit frischen Ideen sowie bester Qualität zu meistern.</p>
+                <p class="greeting-paragraph" id="greeting-p3">Wir wünschen Ihnen allen einen guten Start, Gesundheit und viel Erfolg im neuen Jahr!</p>
               </div>
 
               <div class="toast-zone">
@@ -197,7 +180,7 @@
                   <span class="gold-divider-line"></span>
                 </div>
                 <span class="signature-closing" id="sender-closing">Herzliche Grüße</span>
-                <span class="signature-name" id="sender-name">Euer Firmenname-Team</span>
+                <span class="signature-name" id="sender-name">Euer Düpmann-Team</span>
                 <span class="signature-motto" id="sender-motto">Wir bringen Frische in Form</span>
               </footer>
             </div>
