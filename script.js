@@ -18,7 +18,7 @@
 
     salutation: 'Herzliche Neujahrsgrüße an Sie und Ihr gesamtes Team!',
     paragraphs: [
-      'Ein ereignisreiches Jahr neigt sich dem Ende zu. Wir möchten diesen Moment nutzen, um uns herzlich für die vertrauensvolle und erfolgreiche Zusammenarbeit zu bedanken.',
+      'Ein ereignisreiches Jahr ist zu Ende. Wir möchten diesen Moment nutzen, um uns herzlich für die vertrauensvolle und erfolgreiche Zusammenarbeit zu bedanken.',
       'Was wir gemeinsam tun, begleitet Menschen jeden Tag – frische, hochwertige Lebensmittel sind ein unverzichtbarer Teil des alltäglichen Lebens. Gerade weil sich Anforderungen und Märkte stetig wandeln, bleibt unsere Arbeit spannend. Wir freuen uns darauf, auch 2027 gemeinsam jede Herausforderung anzunehmen und mit frischen Ideen sowie bester Qualität zu meistern.',
       'Wir wünschen Ihnen allen einen guten Start, Gesundheit und viel Erfolg im neuen Jahr!'
     ],
